@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Github, Linkedin, Twitter, Video } from 'lucide-react';
-import VideoCall from './VideoCall';
+import { Github, Linkedin, Twitter } from 'lucide-react';
 
 const ENDPOINT = 'https://formsubmit.co/ajax/mfaisalhussain468@gmail.com';
 
@@ -14,7 +13,6 @@ const send = (body: Record<string, string>) =>
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const [roomName, setRoomName] = useState('');
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -32,17 +30,6 @@ const Contact = () => {
     }
   };
 
-  const startCall = () => {
-    const room = `ConnectWithFaisal-${Math.random().toString(36).substring(7)}`;
-    const name = form.name || 'Guest User';
-    send({
-      name,
-      subject: 'Incoming Video Call Request',
-      message: `User "${name}" has requested a video call.\n\nJoin the meeting here:\nhttps://meet.jit.si/${room}`,
-    }).catch(console.error); // the call should still open if the email fails
-    setRoomName(room);
-  };
-
   return (
     <section id="contact" className="section">
       <div className="wrap grid md:grid-cols-2 gap-16">
@@ -58,7 +45,6 @@ const Contact = () => {
             <a aria-label="LinkedIn" className="hover:text-[var(--cobalt)]" href="https://www.linkedin.com/in/faisal441900/"><Linkedin /></a>
             <a aria-label="X" className="hover:text-[var(--cobalt)]" href="https://x.com/TwetbyFaisal"><Twitter /></a>
           </div>
-          <button onClick={startCall} className="btn mt-10"><Video size={18} /> Start a video call</button>
         </div>
 
         <form onSubmit={submit} className="sans space-y-6">
@@ -73,7 +59,6 @@ const Contact = () => {
         </form>
       </div>
 
-      {roomName && <VideoCall roomName={roomName} displayName={form.name || 'Guest User'} onClose={() => setRoomName('')} />}
     </section>
   );
 };
