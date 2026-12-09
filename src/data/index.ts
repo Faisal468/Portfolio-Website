@@ -156,7 +156,7 @@ export const experiences: Experience[] = [
         id: '3',
         role: 'AI Intern',
         company: 'Mobilink Bank',
-        duration: '2026',
+        duration: 'Oct 2026 - Present',
         description: 'Built Python scripts and RPA bots that automate repetitive banking operations tasks, replacing manual steps with scheduled, repeatable jobs. Automated portal and Excel work with Selenium and openpyxl, with logging, retries and failure reports, and shipped the bots as desktop apps for non-technical staff.',
         display_order: 3,
     },
