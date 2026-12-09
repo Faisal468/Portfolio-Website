@@ -1,66 +1,87 @@
-import { ArrowDown } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import FaisalImg from '../assets/Faisal.jpeg';
 
-const Hero = () => {
-  const scrollToProjects = () => {
-    const element = document.getElementById('projects');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+// A dot grid that "classifies" the points nearest the cursor, a nod to the ML half of the work.
+const DotField = () => {
+  const ref = useRef<HTMLCanvasElement>(null);
 
-  return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-50 to-white dark:from-black dark:to-black relative overflow-hidden pt-20 md:pt-0">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext('2d')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gap = 30, reach = 170;
+    let w = 0, h = 0, raf = 0;
+    const mouse = { x: -9999, y: -9999 };
 
-          {/* Left Column: Text Content */}
-          <div className="w-full md:w-1/2 text-center md:text-left z-10 animate-fadeIn md:pl-20">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight dark:text-white leading-tight">
-              Hey, I'm <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-500">
-                Muhammad Faisal
-              </span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-2xl mx-auto md:mx-0">
-              A passionate Full Stack Developer specializing in the MERN stack with strong hands on experience in Machine Learning. Builds scalable, high-performance web applications with a focus on clean architecture, responsive design, and seamless user experiences. Designs, trains, and integrates machine learning models to deliver intelligent, data-driven features, transforming complex ideas into efficient, reliable, and smart digital solutions.
-            </p>
-            <div className="flex justify-center md:justify-start">
-              <button
-                onClick={scrollToProjects}
-                className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-md transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
-              >
-                Projects
-              </button>
-            </div>
-          </div>
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (still) draw();
+    };
+    const draw = () => {
+      const css = getComputedStyle(document.documentElement);
+      const base = css.getPropertyValue('--cobalt').trim(), hot = css.getPropertyValue('--flare').trim();
+      ctx.clearRect(0, 0, w, h);
+      for (let x = gap / 2; x < w; x += gap) {
+        for (let y = gap / 2; y < h; y += gap) {
+          const t = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / reach);
+          ctx.globalAlpha = 0.22 + t * 0.78;
+          ctx.fillStyle = t > 0.45 ? hot : base;
+          ctx.beginPath();
+          ctx.arc(x, y, 1.4 + t * t * 5, 0, 7);
+          ctx.fill();
+        }
+      }
+      if (!still) raf = requestAnimationFrame(draw);
+    };
+    const move = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    };
 
-          {/* Right Column: Image */}
-          <div className="w-full md:w-1/2 flex justify-center md:justify-end relative z-10">
-            <div className="relative w-64 h-64 md:w-96 md:h-96 group">
+    resize();
+    window.addEventListener('resize', resize);
+    if (!still) { window.addEventListener('pointermove', move); draw(); }
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', move);
+    };
+  }, []);
 
-              {/* Main Glow - Increased opacity and blur */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-purple-600 to-blue-500 opacity-50 blur-[50px] rounded-full animate-pulse group-hover:opacity-75 transition-opacity duration-500"></div>
-
-              {/* Ring Glow Effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-500 rounded-full opacity-60 blur-md group-hover:opacity-100 transition-opacity duration-500"></div>
-
-              <img
-                src={FaisalImg}
-                alt="Muhammad Faisal"
-                className="relative w-full h-full object-cover rounded-full border-4 border-white dark:border-gray-800 shadow-2xl z-10 transition-transform duration-500 transform group-hover:scale-105 group-hover:rotate-2"
-              />
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer" onClick={scrollToProjects}>
-        <ArrowDown className="w-6 h-6 text-gray-400 hover:text-purple-600 transition-colors" />
-      </div>
-    </section>
-  );
+  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 w-full h-full" />;
 };
+
+const Hero = () => (
+  <section id="top" className="relative min-h-screen flex items-end overflow-hidden pt-28 pb-16">
+    <DotField />
+    <div className="wrap relative w-full">
+      <div className="grid md:grid-cols-[1fr_auto] gap-10 items-end">
+        <div>
+          <h1 className="rise font-extrabold text-[clamp(3.5rem,13vw,10.5rem)]">
+            Muhammad<br />Faisal
+          </h1>
+          <p className="rise prose mt-8 text-[1.35rem] leading-snug" style={{ animationDelay: '.15s' }}>
+            I build full-stack web apps and train the machine learning models that go inside them.
+            React and Node on the front, TensorFlow and PyTorch behind it.
+          </p>
+          <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '.3s' }}>
+            <a href="#work" className="btn btn-solid">See my work <ArrowUpRight size={18} /></a>
+            <a href="#contact" className="btn">Hire me</a>
+          </div>
+        </div>
+        <img
+          src={FaisalImg}
+          alt="Portrait of Muhammad Faisal"
+          className="rise hidden md:block w-64 h-80 object-cover rounded-[2rem] rotate-3 shadow-[0.75rem_0.75rem_0_var(--cobalt)]"
+          style={{ animationDelay: '.2s' }}
+        />
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

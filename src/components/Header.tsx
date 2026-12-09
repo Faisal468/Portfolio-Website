@@ -1,135 +1,35 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+import resumePdf from '../assets/Faisal Resume.pdf';
+
+const links = ['Work', 'About', 'Skills', 'Experience', 'Contact'];
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(true);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
 
-  const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-
-      // Update active section based on scroll position
-      const sections = navItems.map(item => item.includes('Faisal') ? 'home' : item.toLowerCase());
-
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          // Check if section is active (e.g., top is near the viewport top or within viewport)
-          if (rect.top >= -100 && rect.top <= 150) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDark]);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setActiveSection(id);
-    setIsMenuOpen(false);
+  const toggle = () => {
+    const next = !dark;
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
+    setDark(next);
   };
 
-  const navItems = ['Home', 'About', 'Projects', 'Resume', 'Experience', 'Contact'];
-
   return (
-    <header className="fixed top-4 right-4 md:right-auto md:left-1/2 md:-translate-x-1/2 z-50 w-fit">
-      <nav className={`
-        px-6 py-2 rounded-full 
-        bg-[#1a1b2e]/80 backdrop-blur-md 
-        shadow-2xl border border-gray-800 
-        flex flex-row-reverse md:flex-row items-center justify-center gap-4
-        transition-all duration-300
-        ${isScrolled ? 'py-2' : 'py-3 md:py-4'}
-      `}>
-        {/* Mobile Menu Button */}
-        <div className="md:hidden">
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+    <header className="fixed top-0 inset-x-0 z-40 backdrop-blur-md" style={{ background: 'color-mix(in srgb, var(--paper) 80%, transparent)' }}>
+      <div className="wrap flex items-center justify-between h-16 gap-4">
+        <a href="#top" className="display text-2xl font-extrabold" aria-label="Muhammad Faisal, home">MF.</a>
+        <nav aria-label="Sections" className="sans hidden md:flex gap-8 text-[0.95rem]">
+          {links.map((l) => (
+            <a key={l} href={`#${l.toLowerCase()}`} className="link">{l}</a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <button onClick={toggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className="p-2 rounded-full hover:text-[var(--cobalt)]">
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
+          <a href={resumePdf} target="_blank" rel="noopener noreferrer" className="btn btn-solid !py-1.5 !text-sm">Resume</a>
         </div>
-
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => {
-            const itemId = item.includes('Faisal') ? 'home' : item.toLowerCase();
-            const isActive = activeSection === itemId;
-            return (
-              <li key={item}>
-                <button
-                  onClick={() => scrollToSection(itemId)}
-                  className={`px-6 py-2 rounded-full transition-all duration-300 font-medium text-sm md:text-base ${isActive
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
-                    : 'text-gray-400 hover:text-white hover:bg-white/10'
-                    }`}
-                >
-                  {item}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-
-        <button
-          onClick={() => setIsDark(!isDark)}
-          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          aria-label="Toggle theme"
-        >
-          {isDark ? (
-            <svg className="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          ) : (
-            <svg className="w-5 h-5 text-gray-700 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-          )}
-        </button>
-      </nav>
-
-      {/* Mobile Menu Overlay */}
-      {isMenuOpen && (
-        <div className="absolute top-full left-0 w-full mt-4 bg-white/90 dark:bg-black/90 backdrop-blur-xl rounded-3xl shadow-xl border border-gray-200 dark:border-gray-800 p-6 md:hidden animate-fadeIn">
-          <ul className="flex flex-col space-y-4">
-            {navItems.map((item) => (
-              <li key={item} className="text-center">
-                <button
-                  onClick={() => scrollToSection(item.includes('Faisal') ? 'home' : item.toLowerCase())}
-                  className={`block w-full py-2 transition-colors duration-200 ${item.includes('Faisal')
-                    ? 'text-xl font-bold text-gray-900 dark:text-white'
-                    : 'text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400'
-                    }`}
-                >
-                  {item}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      </div>
     </header>
   );
 };

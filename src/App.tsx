@@ -1,30 +1,26 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
 import Projects from './components/Projects';
-import Resume from './components/Resume';
+import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
-import Footer from './components/Footer';
-import SocialSidebar from './components/SocialSidebar';
 
-
-function App() {
-  return (
-    <div className="min-h-screen">
-      <Header />
-      <SocialSidebar />
+const App = () => (
+  <>
+    <Header />
+    <main>
       <Hero />
-      <About />
       <Projects />
-      <Resume />
+      <About />
       <Skills />
       <Experience />
       <Contact />
-      <Footer />
-    </div>
-  );
-}
+    </main>
+    <footer className="wrap py-10 sans text-sm mute border-t" style={{ borderColor: 'var(--line)' }}>
+      © {new Date().getFullYear()} Muhammad Faisal. Islamabad, Pakistan.
+    </footer>
+  </>
+);
 
 export default App;
