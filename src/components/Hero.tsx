@@ -65,8 +65,9 @@ const Hero = () => (
             Muhammad<br />Faisal
           </h1>
           <p className="rise prose mt-8 text-[1.35rem] leading-snug" style={{ animationDelay: '.15s' }}>
-            I build full-stack web apps and train the machine learning models that go inside them.
-            React and Node on the front, TensorFlow and PyTorch behind it.
+            I build full-stack web apps and the AI inside them: machine learning models,
+            agentic workflows and Python automation that takes repetitive work off people's plates.
+            React and Node for the product, TensorFlow and PyTorch for the intelligence.
           </p>
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '.3s' }}>
             <a href="#work" className="btn btn-solid">See my work <ArrowUpRight size={18} /></a>
