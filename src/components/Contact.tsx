@@ -1,15 +1,6 @@
 import { useState } from 'react';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 
-const ENDPOINT = 'https://formsubmit.co/ajax/mfaisalhussain468@gmail.com';
-
-const send = (body: Record<string, string>) =>
-  fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ ...body, _template: 'table', _captcha: 'false' }),
-  });
-
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -21,7 +12,12 @@ const Contact = () => {
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await send({ ...form, subject: 'Message from portfolio' });
+      // Netlify Forms: the static form in index.html registers "contact"; this posts to it.
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', ...form }).toString(),
+      });
       if (!res.ok) throw new Error(String(res.status));
       setForm({ name: '', email: '', message: '' });
       setStatus('sent');
@@ -47,7 +43,7 @@ const Contact = () => {
           </div>
         </div>
 
-        <form onSubmit={submit} className="sans space-y-6">
+        <form name="contact" data-netlify="true" onSubmit={submit} className="sans space-y-6">
           <label className="block">Name<input name="name" required value={form.name} onChange={onChange} autoComplete="name" /></label>
           <label className="block">Email<input name="email" type="email" required value={form.email} onChange={onChange} autoComplete="email" /></label>
           <label className="block">Message<textarea name="message" required rows={5} value={form.message} onChange={onChange} /></label>
