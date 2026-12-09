@@ -113,9 +113,9 @@ export const experiences: Experience[] = [
     {
         id: '1',
         role: 'Web and App Security Engineer Intern',
-        company: 'Nastp Cyber Lab.',
+        company: 'Nastp Cyber Lab',
         duration: 'July 2025 - Sep 2025',
-        description: 'Developed and secured web applications using React, Node.js, and MongoDB, performing vulnerability assessments, port scanning, and security testing during deployment. Implemented security best practices, monitored exposed services, and collaborated with cross-functional teams to deliver reliable, production-ready, and secure applications.',
+        description: 'Built web apps with React, Node.js and MongoDB, and tested them for security before release. Ran vulnerability assessments and port scans, checked for exposed services, and applied security fixes as part of deployment. Worked with the wider team to ship apps that were ready for production.',
         display_order: 1,
     },
     {
@@ -123,7 +123,15 @@ export const experiences: Experience[] = [
         role: 'Full Stack Developer',
         company: 'CloudSphereX',
         duration: 'Sep 2025 - Dec 2025',
-        description: 'Built responsive and scalable user interfaces using React and Tailwind CSS for an AI e-commerce platform, and optimized frontend–backend integration and API performance to significantly improve overall application responsiveness and user experience.',
+        description: 'Built the React and Tailwind CSS interface for an AI e-commerce platform. Improved how the frontend talks to the backend APIs, which made the app noticeably faster to use.',
         display_order: 2,
+    },
+    {
+        id: '3',
+        role: 'AI Intern',
+        company: 'Mobilink Bank',
+        duration: '2026',
+        description: 'Wrote Python scripts that automate repetitive banking operations tasks, replacing manual steps with scheduled, repeatable jobs. Automated data handling and routine process workflows, which cut manual effort and reduced human error. Applied AI and machine learning techniques to support these processes.',
+        display_order: 3,
     },
 ];

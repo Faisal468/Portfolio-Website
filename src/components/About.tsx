@@ -2,7 +2,7 @@ const journey = [
   ['2023', 'Started programming and got hooked.'],
   ['2024', 'Built and launched my first major web application.'],
   ['2025', 'Led my team through the final-year project and defended it.'],
-  ['2026', 'Still learning, now open to full-time roles.'],
+  ['2026', 'AI Intern at Mobilink Bank, automating banking processes with Python. Open to full-time roles.'],
 ];
 
 const About = () => (
