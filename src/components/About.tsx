@@ -12,15 +12,16 @@ const About = () => (
         <h2 className="h2">About</h2>
         <div className="prose space-y-5">
           <p>
-            I'm a full-stack developer. I build both the frontend and the backend, so a feature
-            ships from database to screen without a handoff in the middle.
+            I'm a software engineer who works across the whole stack. I build the interface, the API
+            and the database, then deploy it, so a feature gets from idea to production in one pair of hands.
           </p>
           <p>
-            I also train machine learning models and wire them into products: recommendation
-            systems, image and speech classifiers, and chatbots.
+            What sets my work apart is the AI and automation on top. I've trained recommendation and
+            classification models, built chatbots, and, as an AI intern at Mobilink Bank, written Python
+            bots that take repetitive banking operations off people's plates.
           </p>
-          <p>I'm looking for a job where I can contribute and keep growing.</p>
-        </div>
+          <p>I'm looking for a full-time role where I can ship useful software and keep learning.</p>
+          </div>
       </div>
       <ol className="md:pt-28 space-y-6">
         {journey.map(([year, text]) => (
