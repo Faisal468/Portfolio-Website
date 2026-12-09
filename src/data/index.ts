@@ -44,6 +44,12 @@ export const skills: Skill[] = [
     { id: '11', name: 'TypeScript', category: 'Frontend', display_order: 11 },
     { id: '12', name: 'Firebase', category: 'Backend', display_order: 12 },
     { id: '13', name: 'Next.js', category: 'Backend', display_order: 13 },
+    { id: '14', name: 'Python', category: 'AI & Automation', display_order: 14 },
+    { id: '15', name: 'TensorFlow', category: 'AI & Automation', display_order: 15 },
+    { id: '16', name: 'PyTorch', category: 'AI & Automation', display_order: 16 },
+    { id: '17', name: 'Selenium (RPA)', category: 'AI & Automation', display_order: 17 },
+    { id: '18', name: 'AWS (EC2, Lambda)', category: 'Tools', display_order: 18 },
+    { id: '19', name: 'Docker', category: 'Tools', display_order: 19 },
 ];
 
 export const projects: Project[] = [
@@ -56,6 +62,26 @@ export const projects: Project[] = [
         live_url: '',
         image_url: AI,
         display_order: 1,
+    },
+    {
+        id: '7',
+        title: 'Clearing Console: Portal Amendment RPA',
+        description: 'A Python and Selenium bot with a local web UI that works through monthly records on a regulatory portal. It checks the VPN and login first, saves progress so finished months are never repeated, retries failures automatically, and keeps failed items in the queue until they succeed.',
+        tech_stack: ['Python', 'Selenium', 'openpyxl', 'Excel', 'Windows exe'],
+        github_url: null,
+        live_url: null,
+        image_url: null,
+        display_order: 7,
+    },
+    {
+        id: '8',
+        title: 'Daily Gold Rate RPA',
+        description: 'A Python bot that collects the daily gold rate, shows it for review, emails it to stakeholders, then enters it into three portals. It runs as a desktop executable, logs every run to Excel, and flags rates that stay unchanged or look unusual.',
+        tech_stack: ['Python', 'Selenium', 'Excel', 'Email', 'Windows exe'],
+        github_url: null,
+        live_url: null,
+        image_url: null,
+        display_order: 8,
     },
     {
         id: '2',
@@ -112,18 +138,18 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
     {
         id: '1',
-        role: 'Web and App Security Engineer Intern',
-        company: 'Nastp Cyber Lab',
-        duration: 'July 2025 - Sep 2025',
-        description: 'Built web apps with React, Node.js and MongoDB, and tested them for security before release. Ran vulnerability assessments and port scans, checked for exposed services, and applied security fixes as part of deployment. Worked with the wider team to ship apps that were ready for production.',
+        role: 'Cybersecurity Engineer',
+        company: 'Cyber Lab, NASTP Rawalpindi',
+        duration: 'Jul 2025 - Sep 2025',
+        description: 'Ran web and network penetration tests to find security weaknesses, simulating attacks with Burp Suite, Nmap and Metasploit. Carried out vulnerability assessments (VAPT) and recommended fixes to secure assets before release.',
         display_order: 1,
     },
     {
         id: '2',
         role: 'Full Stack Developer',
-        company: 'CloudSphereX',
+        company: 'CloudSphereX Limited',
         duration: 'Sep 2025 - Dec 2025',
-        description: 'Built the React and Tailwind CSS interface for an AI e-commerce platform. Improved how the frontend talks to the backend APIs, which made the app noticeably faster to use.',
+        description: 'Built full-stack apps with the MERN stack, including the React and Tailwind CSS interface of an AI e-commerce platform. Designed backend systems and REST APIs, deployed to VPS servers, and built serverless services on AWS Lambda.',
         display_order: 2,
     },
     {
@@ -131,7 +157,7 @@ export const experiences: Experience[] = [
         role: 'AI Intern',
         company: 'Mobilink Bank',
         duration: '2026',
-        description: 'Wrote Python scripts that automate repetitive banking operations tasks, replacing manual steps with scheduled, repeatable jobs. Automated data handling and routine process workflows, which cut manual effort and reduced human error. Applied AI and machine learning techniques to support these processes.',
+        description: 'Built Python scripts and RPA bots that automate repetitive banking operations tasks, replacing manual steps with scheduled, repeatable jobs. Automated portal and Excel work with Selenium and openpyxl, with logging, retries and failure reports, and shipped the bots as desktop apps for non-technical staff.',
         display_order: 3,
     },
 ];
